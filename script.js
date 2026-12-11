@@ -291,7 +291,7 @@ function fetchScreenshot(primary, fallback, raw) {
                     createMinimalFallback(raw).then(resolve);
                 }
             }
-        }, 9000);
+        }, 26000);
 
         img.onload = () => {
             if (!done) {
@@ -342,9 +342,34 @@ screenshotForm.addEventListener('submit', async (e) => {
     // Show Loader (Section 2)
     showSection(section2);
 
-    const primaryUrl = `https://api.microlink.io?url=${encodeURIComponent(currentTargetUrl)}&screenshot=true&meta=false&embed=screenshot.url`;
-    const fallbackUrl = `https://image.thum.io/get/width/1280/crop/800/noanimate/${encodeURIComponent(currentTargetUrl)}`;
+    // Primary screenshot provider: Microlink
+    const params = new URLSearchParams({
+        url: currentTargetUrl,
+        meta: "false",
+        embed: "screenshot.url",
 
+        // Capture the entire scrollable page
+        "screenshot.fullPage": "true",
+        "screenshot.type": "png",
+
+        // Consistent desktop viewport
+        "viewport.width": "1440",
+        "viewport.height": "1000",
+
+        // Allow JavaScript content to render
+        waitUntil: "domcontentloaded",
+        waitForTimeout: "6000",
+
+        // Avoid serving an older cached screenshot
+        force: "true"
+    });
+
+    const primaryUrl =
+        `https://api.microlink.io/?${params.toString()}`;
+
+    // Backup screenshot provider
+    const fallbackUrl =
+        `https://image.thum.io/get/width/1280/crop/1200/noanimate/${encodeURIComponent(currentTargetUrl)}`;
     try {
         const [_, imageUrl] = await Promise.all([
             runCalmLoader(),
@@ -450,7 +475,7 @@ function createCssLinearGradient(ctx, width, height, angleDeg, stops) {
     stops.forEach(s => {
         try {
             grad.addColorStop(s.offset, s.color);
-        } catch (_) {}
+        } catch (_) { }
     });
     return grad;
 }
@@ -554,7 +579,7 @@ function parseCssGradient(bgStr, width, height, ctx) {
             }
             try {
                 grad.addColorStop(Math.max(0, Math.min(1, offset)), color);
-            } catch (_) {}
+            } catch (_) { }
         });
         return grad;
     }
@@ -575,7 +600,7 @@ function applyBackgroundToCanvas(ctx, width, height, bgStr) {
             ctx.fillRect(0, 0, width, height);
             return;
         }
-    } catch (_) {}
+    } catch (_) { }
 
     try {
         ctx.fillStyle = bgStr;
