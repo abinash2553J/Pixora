@@ -343,7 +343,7 @@ screenshotForm.addEventListener('submit', async (e) => {
     showSection(section2);
 
     const primaryUrl = `https://api.microlink.io?url=${encodeURIComponent(currentTargetUrl)}&screenshot=true&meta=false&embed=screenshot.url`;
-    const fallbackUrl = `https://image.thum.io/get/width/1280/crop/800/noanimate/${encodeURIComponent(currentTargetUrl)}`;
+    const fallbackUrl = `https://image.thum.io/get/width/1280/crop/800/noanimate/${currentTargetUrl}`;
 
     try {
         const [_, imageUrl] = await Promise.all([
