@@ -3,26 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Pixora — Minimal, high-resolution website screenshot generator with custom solid & gradient backdrops.">
-    <title>Pixora — Minimal Web Screenshots</title>
-    
+
+    <!-- Primary SEO Metadata -->
+    <title>Pixora — Minimal Website Screenshot &amp; Mockup Generator</title>
+    <meta name="title" content="Pixora — Minimal Website Screenshot &amp; Mockup Generator">
+    <meta name="description" content="Capture high-resolution website screenshots instantly. Frame any URL in a clean macOS browser mockup with custom solid colors or gradient backdrops and export PNG.">
+    <meta name="keywords" content="website screenshot generator, web snapshot studio, browser mockup generator, url to screenshot, gradient screenshot frame, macOS window mockup, webpage capture, PNG mockup export, Pixora">
+    <meta name="author" content="Pixora">
+    <meta name="application-name" content="Pixora">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#0c0d0e">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Canonical URL (update base URL if deploying to a custom domain) -->
+    <link rel="canonical" href="https://abinash2553j.github.io/Pixora/">
+
+    <!-- App Icons & Web Manifest -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="Pixora">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Open Graph / Social Link Previews (Facebook, LinkedIn, WhatsApp, Discord, Slack, iMessage) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Pixora">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://abinash2553j.github.io/Pixora/">
+    <meta property="og:title" content="Pixora — Capture Any Website Cleanly">
+    <meta property="og:description" content="Generate high-resolution website screenshots framed in sleek macOS browser mockups with custom solid colors and gradient backdrops.">
+    <meta property="og:image" content="https://abinash2553j.github.io/Pixora/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://abinash2553j.github.io/Pixora/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Pixora — Capture any website cleanly. High-res web screenshots and custom gradient frames.">
+
+    <!-- X / Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://abinash2553j.github.io/Pixora/">
+    <meta name="twitter:title" content="Pixora — Capture Any Website Cleanly">
+    <meta name="twitter:description" content="Generate high-resolution website screenshots framed in sleek macOS browser mockups with custom solid colors and gradient backdrops.">
+    <meta name="twitter:image" content="https://abinash2553j.github.io/Pixora/og-image.jpg">
+    <meta name="twitter:image:alt" content="Pixora — Capture any website cleanly. High-res web screenshots and custom gradient frames.">
+
+    <!-- Structured Data (Schema.org WebApplication) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Pixora",
+      "alternateName": "Pixora Web Snapshot Studio",
+      "url": "https://abinash2553j.github.io/Pixora/",
+      "image": "https://abinash2553j.github.io/Pixora/og-image.jpg",
+      "description": "Minimal, high-resolution website screenshot and browser mockup generator with customizable solid color and gradient backdrops.",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern HTML5 web browser.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Instant high-resolution website viewport screenshot capture",
+        "Customizable solid color spectrum and curated gradient backdrops",
+        "Dual-color gradient angle builder and freeform CSS background support",
+        "macOS-style browser window mockup preview",
+        "One-click high-resolution framed PNG mockup and raw screenshot export"
+      ]
+    }
+    </script>
+
     <!-- Clean, refined typography: Plus Jakarta Sans + Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="app-layout">
         <!-- Minimal Header -->
         <header class="navbar">
-            <a href="#" class="brand" id="brandLogo">
-                <span class="brand-mark"></span>
+            <a href="./" class="brand" id="brandLogo" aria-label="Pixora Home">
+                <span class="brand-mark" aria-hidden="true"></span>
                 <span class="brand-title">pixora</span>
             </a>
-            <div class="nav-meta">
-                <span class="meta-dot"></span>
+            <div class="nav-meta" aria-label="Service status: ready">
+                <span class="meta-dot" aria-hidden="true"></span>
                 <span>ready</span>
             </div>
         </header>
@@ -138,14 +212,14 @@
                                     <span class="builder-label">Build Custom Gradient:</span>
                                     <div class="builder-inputs">
                                         <div class="color-mini-slot">
-                                            <label>Start</label>
+                                            <label for="gradColor1">Start</label>
                                             <input type="color" id="gradColor1" value="#1e1b4b">
                                         </div>
                                         <div class="color-mini-slot">
-                                            <label>End</label>
+                                            <label for="gradColor2">End</label>
                                             <input type="color" id="gradColor2" value="#0f766e">
                                         </div>
-                                        <select id="gradAngle" class="angle-select">
+                                        <select id="gradAngle" class="angle-select" aria-label="Gradient direction angle">
                                             <option value="135deg">135° (Diagonal)</option>
                                             <option value="90deg">90° (Vertical)</option>
                                             <option value="180deg">180° (Horizontal)</option>
@@ -165,7 +239,7 @@
 
                         <button type="submit" id="captureBtn" class="btn-clean btn-submit">
                             <span>Capture Screenshot</span>
-                            <span class="arrow-icon">→</span>
+                            <span class="arrow-icon" aria-hidden="true">→</span>
                         </button>
                     </form>
                 </div>
@@ -182,7 +256,7 @@
                         <div class="loader-progress-bar" id="progressBar"></div>
                     </div>
 
-                    <div class="loader-status-text" id="loaderStatusText">Connecting to server...</div>
+                    <div class="loader-status-text" id="loaderStatusText" aria-live="polite">Connecting to server...</div>
                 </div>
             </section>
 
@@ -197,17 +271,17 @@
                 <div class="minimal-preview-frame" id="screenshotPreviewFrame">
                     <div class="window-shell">
                         <div class="shell-bar">
-                            <div class="shell-dots">
+                            <div class="shell-dots" aria-hidden="true">
                                 <span></span><span></span><span></span>
                             </div>
                             <div class="shell-url" id="mockUrlText">https://...</div>
                         </div>
                         <div class="shell-canvas">
                             <div class="canvas-loader" id="imgPlaceholder">
-                                <div class="mini-spinner"></div>
+                                <div class="mini-spinner" aria-hidden="true"></div>
                                 <span>Rendering image...</span>
                             </div>
-                            <img id="resultImg" alt="Website Screenshot" />
+                            <img id="resultImg" alt="Captured website screenshot preview" decoding="async" />
                         </div>
                     </div>
                 </div>
@@ -250,9 +324,13 @@
     </div>
 
     <!-- Minimal Toast -->
-    <div id="toast" class="toast-clean">
+    <div id="toast" class="toast-clean" role="status" aria-live="polite">
         <span id="toastMessage">Done</span>
     </div>
+
+    <noscript>
+        <p style="text-align:center;padding:16px;color:#8f949c;font-size:13px;">Pixora requires JavaScript enabled to capture and export website screenshots.</p>
+    </noscript>
 
     <script src="script.js"></script>
 </body>

@@ -34,10 +34,20 @@ Pixora allows users to instantly capture public web pages, preview them within a
 
 ```
 Pixora/
-├── index.html        # Main application layout (3 sections: homepage, loader, result)
-├── style.css         # Minimalist design system, responsive styling, and animations
-├── script.js         # Capture pipeline, gradient customizer, and download engine
-└── README.md         # Project documentation
+├── index.html          # Main application layout, SEO metadata, Open Graph & JSON-LD schema
+├── style.css           # Minimalist design system, responsive styling, and animations
+├── script.js           # Capture pipeline, gradient customizer, and download engine
+├── og-image.jpg        # Optimized 1200×630 Open Graph / X social preview image (<100 KB)
+├── og-image.png        # Lossless 1200×630 Open Graph archival banner
+├── favicon.svg         # Scalable vector brand icon
+├── favicon-48x48.png   # 48×48 PNG favicon for search engine SERP icons
+├── apple-touch-icon.png# 180×180 iOS / macOS home screen icon
+├── icon-192.png        # 192×192 Web App Manifest icon
+├── icon-512.png        # 512×512 Web App Manifest icon
+├── site.webmanifest    # PWA metadata and icon manifest
+├── robots.txt          # Search crawler rules & sitemap reference
+├── sitemap.xml         # XML sitemap for search indexing
+└── README.md           # Project documentation
 ```
 
 ---

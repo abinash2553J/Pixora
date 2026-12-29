@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abinash2553j.github.io/Pixora/sitemap.xml
